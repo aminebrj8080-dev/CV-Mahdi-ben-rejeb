@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehdi Ben Rejeb — Conseiller en Transformation Numérique & Architecture SI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0a0d14;
+      --bg-navy: #111622;
+      --bg-card: rgba(19, 25, 39, 0.78);
+      --gold: #d4b483;
+      --gold-bright: #e8cf9e;
+      --gold-dim: rgba(212, 180, 131, 0.25);
+      --text-main: #f3f5f8;
+      --text-muted: #a6b0c3;
+      --border-subtle: rgba(212, 180, 131, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 75% 22%, #182032 0%, var(--bg-obsidian) 58%, #07090e 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body[dir="rtl"] {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(212, 180, 131, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 180, 131, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 70% 25%, black 15%, transparent 78%);
+    }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 13, 20, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--gold-bright);
+      background: rgba(212, 180, 131, 0.08);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover { color: var(--gold-bright); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 5px 10px;
+      background: rgba(17, 22, 34, 0.7);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .lang-btn.active {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(212, 180, 131, 0.22), rgba(212, 180, 131, 0.08));
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gold:hover {
+      background: rgba(212, 180, 131, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 58px 0 38px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.03;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 22px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .pill {
+      font-size: 12.5px;
+      color: var(--gold-bright);
+      border: 1px solid var(--border-subtle);
+      background: rgba(212, 180, 131, 0.07);
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 14px;
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 22px;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .kpi span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-contact-strip a {
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    .hero-contact-strip a:hover { text-decoration: underline; }
+
+    .portrait-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .portrait-arch {
+      width: min(350px, 84vw);
+      aspect-ratio: 4 / 4.6;
+      border-radius: 185px 185px 28px 28px;
+      border: 1.5px solid rgba(212, 180, 131, 0.55);
+      box-shadow:
+        0 0 0 10px rgba(212, 180, 131, 0.06),
+        0 0 55px rgba(212, 180, 131, 0.16),
+        inset 0 0 40px rgba(212, 180, 131, 0.08);
+      background: radial-gradient(circle at 50% 35%, rgba(212, 180, 131, 0.12), rgba(13, 18, 30, 0.94) 72%);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-placeholder {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .portrait-placeholder svg {
+      width: 96px;
+      height: 96px;
+      stroke: rgba(212, 180, 131, 0.45);
+      fill: rgba(212, 180, 131, 0.06);
+    }
+
+    .portrait-placeholder small {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #portraitPreview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .orgs-banner {
+      margin: 26px 0 54px;
+      background: linear-gradient(180deg, rgba(22, 29, 45, 0.88), rgba(14, 19, 31, 0.94));
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px 28px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-kicker {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .orgs-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .orgs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .org-card {
+      background: rgba(10, 13, 20, 0.72);
+      border: 1px solid rgba(212, 180, 131, 0.18);
+      border-radius: 12px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .org-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .org-logo-box {
+      height: 64px;
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    .org-logo-box img {
+      max-height: 58px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: contrast(1.06) brightness(1.04);
+    }
+
+    .org-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .org-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    section.block {
+      padding: 46px 0;
+    }
+
+    .block-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(22px, 3vw, 32px);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .block-lead {
+      color: var(--text-muted);
+      max-width: 780px;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-inline-start: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-inline-start: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-role {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .timeline-meta {
+      font-size: 12.5px;
+      color: var(--gold-bright);
+    }
+
+    .timeline-item ul {
+      padding-inline-start: 18px;
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .timeline-item li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: rgba(17, 22, 34, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: rgba(212, 180, 131, 0.14);
+    }
+
+    .project-card[hidden] { display: none; }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 10px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+    }
+
+    .contact-info-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .contact-info-list a {
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(10, 13, 20, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0 38px;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-end: 22px;
+      background: #172033;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hero-grid, .contact-grid, .cards-3, .cards-2 { grid-template-columns: 1fr; }
+      .cards-4, .orgs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .cards-4, .orgs-grid { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tech-grid" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <span class="monogram">M</span>
+        <span class="brand-name">MEHDI BEN REJEB</span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <a href="#top" data-i18n="nav_home">Accueil</a>
+        <a href="#parcours" data-i18n="nav_career">Parcours</a>
+        <a href="#expertise" data-i18n="nav_expertise">Expertise</a>
+        <a href="#projets" data-i18n="nav_projects">Projets</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Sélecteur de langue">
+          <button class="lang-btn active" data-lang="fr" type="button">FR</button>
+          <span>•</span>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <span>•</span>
+          <button class="lang-btn" data-lang="ar" type="button">AR</button>
+        </div>
+        <button class="btn-gold" id="downloadCvBtn" type="button" data-i18n="download_cv">Télécharger CV</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>MEHDI<br />BEN REJEB</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Conseiller en transformation numérique • Architecture SI • Intégration de l'IA et modernisation des organisations — Conseil stratégique &amp; fonctionnel, architecture applicative &amp; interopérabilité, IA transverse orientée usages.
+          </p>
+
+          <div class="pill-row">
+            <span class="pill" data-i18n="pill_1">20+ Ans d'Expérience (depuis 2006)</span>
+            <span class="pill" data-i18n="pill_2">Tunisie • Secteurs Public &amp; Bancaire</span>
+            <span class="pill" data-i18n="pill_3">DSI, Gouvernance SI &amp; IA (n8n)</span>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <strong>20+</strong>
+              <span data-i18n="kpi_1">Années d'Impact</span>
+            </div>
+            <div class="kpi">
+              <strong>4</strong>
+              <span data-i18n="kpi_2">Organisations Clés</span>
+            </div>
+            <div class="kpi">
+              <strong>2006</strong>
+              <span data-i18n="kpi_3">— Présent</span>
+            </div>
+          </div>
+
+          <div class="hero-contact-strip">
+            <span>Tunisie</span>
+            <span>•</span>
+            <a href="tel:+21693229755">+216 93 229 755</a>
+            <span>/</span>
+            <a href="tel:+21621192306">+216 21 192 306</a>
+            <span>•</span>
+            <a href="mailto:mehdi.benrejeb@hotmail.com">mehdi.benrejeb@hotmail.com</a>
+            <span>•</span>
+            <a href="https://linkedin.com/in/mehdibenrejeb" target="_blank" rel="noopener">linkedin.com/in/mehdibenrejeb</a>
+          </div>
+        </div>
+
+        <div class="portrait-wrap">
+          <div class="portrait-arch" id="portraitArch">
+            <div class="portrait-placeholder" id="portraitPlaceholder">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="42" r="21" stroke-width="2.2" />
+                <path d="M22 104c4-22 20-34 38-34s34 12 38 34" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <small data-i18n="portrait_empty">Emplacement portrait réservé</small>
+            </div>
+            <img id="portraitPreview" alt="Portrait de Mehdi Ben Rejeb" />
+          </div>
+          <input type="file" id="portraitInput" accept="image/*" hidden />
+          <button class="btn-gold" id="uploadPortraitBtn" type="button" data-i18n="preview_photo">Tester une photo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="orgs-banner" aria-label="Organisations et engagement">
+      <div class="section-kicker" data-i18n="orgs_kicker">ORGANISATIONS &amp; ENGAGEMENT</div>
+      <p class="orgs-note" data-i18n="orgs_note">
+        Cliquez sur un logo pour charger l'image locale depuis votre appareil (5443_2.png, 5448_2.png, 5431_2.png, 5433_2.png).
+      </p>
+      <div class="orgs-grid">
+        <div class="org-card" data-logo-target="logo-cst" title="Charger 5443_2.png">
+          <div class="org-logo-box">
+            <img id="logo-cst" src="5443_2.png" alt="Cité des Sciences à Tunis" />
+          </div>
+          <div class="org-title">Cité des Sciences à Tunis</div>
+          <div class="org-sub">Depuis oct. 2025 • CST</div>
+        </div>
+
+        <div class="org-card" data-logo-target="logo-ooun" title="Charger 5448_2.png">
+          <div class="org-logo-box">
+            <img id="logo-ooun" src="5448_2.png" alt="Office des Œuvres Universitaires du Nord" />
+          </div>
+          <div class="org-title">OOUN — Nord</div>
+          <div class="org-sub">2014 – 2025 • MESRS</div>
+        </div>
+
+        <div class="org-card" data-logo-target="logo-cnte" title="Charger 5431_2.png">
+          <div class="org-logo-box">
+            <img id="logo-cnte" src="5431_2.png" alt="CNTE Tunisie" />
+          </div>
+          <div class="org-title">CNTE Tunisie</div>
+          <div class="org-sub">2010 – 2014 • Ministère de l'Éducation</div>
+        </div>
+
+        <div class="org-card" data-logo-target="logo-dsi" title="Charger 5433_2.png">
+          <div class="org-logo-box">
+            <img id="logo-dsi" src="5433_2.png" alt="Club DSI Tunisie" />
+          </div>
+          <div class="org-title">Club DSI Tunisie</div>
+          <div class="org-sub">Membre depuis 2017</div>
+        </div>
+      </div>
+      <input type="file" id="logoFileInput" accept="image/*" hidden />
+    </section>
+
+    <section id="expertise" class="block">
+      <h2 class="block-title" data-i18n="expertise_title">DOMAINES D'EXPERTISE &amp; COMPÉTENCES CLÉS</h2>
+      <p class="block-lead" data-i18n="expertise_lead">
+        Conseiller senior en transformation numérique et systèmes d'information : conseil fonctionnel auprès des directions, architecture de bout en bout et intégration pragmatique de l'IA.
+      </p>
+      <div class="cards-4">
+        <article class="card">
+          <h3>1. Conseil Stratégique &amp; Fonctionnel</h3>
+          <ul>
+            <li>Diagnostic SI, études préalables &amp; propositions d'architecture</li>
+            <li>Alignement des solutions numériques sur les objectifs métiers</li>
+            <li>Recueil des besoins, cahiers des charges &amp; spécifications</li>
+            <li>Animation d'ateliers, conduite du changement &amp; appui direction</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>2. Architecture SI &amp; Modernisation</h3>
+          <ul>
+            <li>Architecture applicative modulaire &amp; urbanisation des SI</li>
+            <li>Interopérabilité nationale &amp; services web (REST / SOAP)</li>
+            <li>Administration PGI/ERP, gouvernance des rôles &amp; habilitations</li>
+            <li>Résolution logique d'incidents critiques &amp; continuité de service</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>3. Transformation IA &amp; Automatisation</h3>
+          <ul>
+            <li>Identification &amp; cadrage de cas d'usage IA transverses</li>
+            <li>Intégration de l'IA dans les processus métiers &amp; administratifs</li>
+            <li>Orchestration d'agents IA et automatisation de workflows (n8n)</li>
+            <li>Prototypage rapide &amp; démonstrations orientées valeur métier</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>4. Pilotage, Management &amp; Gouvernance</h3>
+          <ul>
+            <li>Pilotage &amp; coordination de projets SI de bout en bout</li>
+            <li>Encadrement fonctionnel, répartition des ressources &amp; suivi</li>
+            <li>Formation des équipes techniques &amp; évaluation de candidats</li>
+            <li>Relation prestataires, qualification et escalade de tickets</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="parcours" class="block">
+      <h2 class="block-title" data-i18n="career_title">EXPÉRIENCE PROFESSIONNELLE &amp; MISSIONS DE CONSEIL</h2>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-head">
+            <div class="timeline-role">Conseiller SI &amp; Responsable des systèmes d'information — Cité des Sciences à Tunis (CST)</div>
+            <div class="timeline-meta">Depuis oct. 2025</div>
+          </div>
+          <ul>
+            <li><strong>Conseil &amp; Architecture (réalisé) :</strong> Étude approfondie du SI de la CST et architecture de transformation transverse (« projet locomotive », cst-digital.my.canva.site).</li>
+            <li><strong>Transformation par l'IA (en cours) :</strong> Cadrage d'automatisation et workflows d'orchestration IA via n8n en appui au déploiement et suivi du système Elise.</li>
+            <li><strong>Modernisation Billetterie (en cours) :</strong> Conception fonctionnelle et développement modulaire (Python/FastAPI, SQLAlchemy, PostgreSQL, Vanilla JS, Docker).</li>
+            <li><strong>Infrastructure &amp; Réalisations :</strong> Stack Linux Ubuntu conteneurisée (Docker) ; application de gestion de la résidence Abou Fehr.</li>
+            <li><strong>Gouvernance &amp; Sauvetage critique :</strong> Résolution d'une anomalie bloquante d'authentification sur GBO ; administration des rôles/habilitations du PGI intégré (RH, approvisionnement, immobilisations, finance, GMAO/workflow, comptabilité).</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-head">
+            <div class="timeline-role">Responsable du suivi informatique &amp; coordination des projets SI — Office des Œuvres Universitaires du Nord (MESRS)</div>
+            <div class="timeline-meta">Sept. 2014 – Sept. 2025 (11 ans)</div>
+          </div>
+          <ul>
+            <li><strong>Pilotage &amp; Coordination :</strong> Cadrage métiers, planification des livraisons, répartition support/développement et transfert de connaissances.</li>
+            <li><strong>Interopérabilité :</strong> Services web entre base centrale et foyers/cités universitaires du Nord ; interconnexion avec orientation/inscription, Salima et plateforme d'hébergement.</li>
+            <li><strong>Digitalisation administrative :</strong> Bureau d'ordre (traçabilité du courrier) et solution GED pour les dossiers du personnel.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-head">
+            <div class="timeline-role">Conseiller développeur senior &amp; formateur technique — Centre National des Technologies en Éducation (CNTE - ME)</div>
+            <div class="timeline-meta">Oct. 2010 – Août 2014</div>
+          </div>
+          <ul>
+            <li><strong>Leadership &amp; Transmission :</strong> Accompagnement et formation (PHP, JavaScript, SOAP, architecture SI) et évaluation technique des candidats.</li>
+            <li><strong>Projets nationaux :</strong> Extension Eduserv, contribution à la plateforme de certification 2CI et maintenance du bureau d'ordre.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-head">
+            <div class="timeline-role">Analyste programmeur — Raja Informatique (Solutions de contentieux bancaire)</div>
+            <div class="timeline-meta">Sept. 2006 – Sept. 2010</div>
+          </div>
+          <ul>
+            <li><strong>Solutions bancaires (ATB) :</strong> Maintenance, stabilisation et développement de modules de contentieux bancaire et saisies-arrêts pour l'Arab Tunisian Bank.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projets" class="block">
+      <h2 class="block-title" data-i18n="projects_title">RÉALISATIONS &amp; PROJETS CLÉS</h2>
+      <div class="filters" role="group" aria-label="Filtrer les projets">
+        <button class="filter-btn active" data-filter="all" type="button">Tous</button>
+        <button class="filter-btn" data-filter="ai" type="button">IA &amp; n8n</button>
+        <button class="filter-btn" data-filter="arch" type="button">Architecture &amp; SI</button>
+        <button class="filter-btn" data-filter="apps" type="button">Applications</button>
+      </div>
+
+      <div class="cards-3">
+        <article class="card project-card" data-category="arch">
+          <span class="project-tag">CST • Architecture SI</span>
+          <h3>Projet Locomotive — Feuille de route CST</h3>
+          <p>Étude approfondie du SI de la Cité des Sciences à Tunis et architecture de transformation transverse (cst-digital.my.canva.site).</p>
+        </article>
+
+        <article class="card project-card" data-category="ai">
+          <span class="project-tag">CST • IA &amp; Automatisation</span>
+          <h3>Orchestration IA via n8n &amp; Elise</h3>
+          <p>Identification des cas d'usage transverses et mise en place de workflows d'orchestration IA en appui au système Elise.</p>
+        </article>
+
+        <article class="card project-card" data-category="apps">
+          <span class="project-tag">CST • Application Web</span>
+          <h3>Billetterie Modulaire &amp; Résidence Abou Fehr</h3>
+          <p>Application de billetterie (Python/FastAPI, SQLAlchemy, PostgreSQL, Vanilla JS, Docker) et application de gestion de la résidence Abou Fehr.</p>
+        </article>
+
+        <article class="card project-card" data-category="arch">
+          <span class="project-tag">OOUN • Interopérabilité</span>
+          <h3>Écosystème Universitaire du Nord</h3>
+          <p>Services web multi-établissements, interconnexion avec Salima et la plateforme nationale d'hébergement, bureau d'ordre et GED.</p>
+        </article>
+
+        <article class="card project-card" data-category="apps">
+          <span class="project-tag">CNTE • National</span>
+          <h3>Eduserv &amp; Certification 2CI</h3>
+          <p>Suivi de l'extension Eduserv, contribution à la plateforme web de certification 2CI pour les enseignants et bureau d'ordre.</p>
+        </article>
+
+        <article class="card project-card" data-category="arch">
+          <span class="project-tag">ATB • Bancaire</span>
+          <h3>Contentieux Bancaire &amp; Saisies-Arrêts</h3>
+          <p>Stabilisation et développement de modules métiers dédiés au contentieux bancaire pour l'Arab Tunisian Bank.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="block-title">SOCLE TECHNIQUE, FORMATION, LANGUES &amp; ENGAGEMENT</h2>
+      <div class="cards-3">
+        <article class="card">
+          <h3>Maîtrise opérationnelle</h3>
+          <p>Architecture SI &amp; API REST/SOAP, Python (FastAPI, SQLAlchemy), PostgreSQL, SQL Server, Oracle, WinDev / HyperFileSQL, HTML / CSS / Vanilla JS, Docker &amp; Linux Ubuntu, workflows n8n.</p>
+        </article>
+        <article class="card">
+          <h3>Expérience confirmée &amp; veille</h3>
+          <p>React.js, PHP / Laravel, .NET / C#, MySQL, IIS, Apache, Talend Open Studio, PGI/ERP &amp; GED, Oracle Developer. Veille active : Firebase, MongoDB, Java, orchestration multi-agents IA.</p>
+        </article>
+        <article class="card">
+          <h3>Formation, Langues &amp; Engagement</h3>
+          <p><strong>Formation :</strong> Maîtrise en informatique appliquée à la gestion (Bac+4 / Équiv. Master 1), ISG de Tunis (2006).<br />
+          <strong>Langues :</strong> Arabe (langue maternelle), Français (excellent), Anglais (intermédiaire).<br />
+          <strong>Engagement :</strong> Membre du Club DSI Tunisie (depuis 2017).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <h2 class="block-title" data-i18n="contact_title">CONTACT</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Coordonnées directes</h3>
+          <div class="contact-info-list">
+            <div><strong>Localisation :</strong> Tunisie</div>
+            <div><strong>Téléphone :</strong> <a href="tel:+21693229755">+216 93 229 755</a> / <a href="tel:+21621192306">+216 21 192 306</a></div>
+            <div><strong>E-mail :</strong> <a href="mailto:mehdi.benrejeb@hotmail.com">mehdi.benrejeb@hotmail.com</a></div>
+            <div><strong>LinkedIn :</strong> <a href="https://linkedin.com/in/mehdibenrejeb" target="_blank" rel="noopener">linkedin.com/in/mehdibenrejeb</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Envoyer un message</h3>
+          <form id="contactForm">
+            <input type="text" name="name" placeholder="Votre nom / Organisation" required />
+            <input type="email" name="email" placeholder="Votre adresse e-mail" required />
+            <textarea name="message" rows="4" placeholder="Objet de votre demande (conseil SI, architecture, IA/n8n...)" required></textarea>
+            <button class="btn-gold" type="submit">Envoyer la demande</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <span>© 2026 Mehdi Ben Rejeb — Conseiller en Transformation Numérique &amp; Architecture SI</span>
+      <span>mehdi.benrejeb@hotmail.com • Tunisie</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const showToast = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    };
+
+    const uploadPortraitBtn = document.getElementById('uploadPortraitBtn');
+    const portraitInput = document.getElementById('portraitInput');
+    const portraitPreview = document.getElementById('portraitPreview');
+    const portraitPlaceholder = document.getElementById('portraitPlaceholder');
+
+    uploadPortraitBtn.addEventListener('click', () => portraitInput.click());
+    portraitInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        portraitPreview.src = reader.result;
+        portraitPreview.style.display = 'block';
+        portraitPlaceholder.style.display = 'none';
+        showToast('Photo chargée dans l’aperçu.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const logoFileInput = document.getElementById('logoFileInput');
+    let activeLogoId = null;
+
+    document.querySelectorAll('.org-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        activeLogoId = card.getAttribute('data-logo-target');
+        logoFileInput.value = '';
+        logoFileInput.click();
+      });
+    });
+
+    logoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeLogoId) return;
+      const img = document.getElementById(activeLogoId);
+      const reader = new FileReader();
+      reader.onload = () => {
+        img.src = reader.result;
+        showToast('Logo mis à jour dans l’aperçu.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.hidden = !match;
+        });
+      });
+    });
+
+    const i18n = {
+      fr: {
+        dir: 'ltr',
+        nav_home: 'Accueil', nav_career: 'Parcours', nav_expertise: 'Expertise', nav_projects: 'Projets', nav_contact: 'Contact',
+        download_cv: 'Télécharger CV',
+        hero_subtitle: "Conseiller en transformation numérique • Architecture SI • Intégration de l'IA et modernisation des organisations — Conseil stratégique & fonctionnel, architecture applicative & interopérabilité, IA transverse orientée usages.",
+        pill_1: "20+ Ans d'Expérience (depuis 2006)", pill_2: "Tunisie • Secteurs Public & Bancaire", pill_3: "DSI, Gouvernance SI & IA (n8n)",
+        kpi_1: "Années d'Impact", kpi_2: "Organisations Clés", kpi_3: "— Présent",
+        portrait_empty: "Emplacement portrait réservé", preview_photo: "Tester une photo",
+        orgs_kicker: "ORGANISATIONS & ENGAGEMENT",
+        orgs_note: "Cliquez sur un logo pour charger l'image locale depuis votre appareil (5443_2.png, 5448_2.png, 5431_2.png, 5433_2.png).",
+        expertise_title: "DOMAINES D'EXPERTISE & COMPÉTENCES CLÉS",
+        career_title: "EXPÉRIENCE PROFESSIONNELLE & MISSIONS DE CONSEIL",
+        projects_title: "RÉALISATIONS & PROJETS CLÉS",
+        contact_title: "CONTACT"
+      },
+      en: {
+        dir: 'ltr',
+        nav_home: 'Home', nav_career: 'Career', nav_expertise: 'Expertise', nav_projects: 'Projects', nav_contact: 'Contact',
+        download_cv: 'Download CV',
+        hero_subtitle: "Digital Transformation Advisor • IS Architecture • AI Integration & Organizational Modernization — Strategic & functional advisory, interoperability, and use-case-driven AI.",
+        pill_1: "20+ Years Experience (since 2006)", pill_2: "Tunisia • Public & Banking Sectors", pill_3: "IT Governance & AI (n8n)",
+        kpi_1: "Years of Impact", kpi_2: "Key Organizations", kpi_3: "— Present",
+        portrait_empty: "Reserved portrait slot", preview_photo: "Preview a photo",
+        orgs_kicker: "ORGANIZATIONS & ENGAGEMENT",
+        orgs_note: "Click any logo to load a local image from your device (5443_2.png, 5448_2.png, 5431_2.png, 5433_2.png).",
+        expertise_title: "EXPERTISE DOMAINS & CORE SKILLS",
+        career_title: "PROFESSIONAL EXPERIENCE & ADVISORY MISSIONS",
+        projects_title: "KEY PROJECTS & DELIVERABLES",
+        contact_title: "CONTACT"
+      },
+      ar: {
+        dir: 'rtl',
+        nav_home: 'الرئيسية', nav_career: 'المسار', nav_expertise: 'الخبرات', nav_projects: 'المشاريع', nav_contact: 'تواصل',
+        download_cv: 'تحميل السيرة الذاتية',
+        hero_subtitle: "مستشار في التحول الرقمي • هندسة نظم المعلومات • دمج الذكاء الاصطناعي وتحديث المؤسسات — استشارات إستراتيجية ووظيفية، قابلية التشغيل البيني، وأتمتة ذكية موجّهة للاستخدام.",
+        pill_1: "أكثر من 20 سنة خبرة (منذ 2006)", pill_2: "تونس • القطاع العام والمصرفي", pill_3: "حوكمة نظم المعلومات والذكاء الاصطناعي",
+        kpi_1: "سنوات الخبرة", kpi_2: "مؤسسات رئيسية", kpi_3: "— حتى الآن",
+        portrait_empty: "مكان الصورة الشخصية محفوظ", preview_photo: "تجربة صورة",
+        orgs_kicker: "المؤسسات والانخراط المهني",
+        orgs_note: "انقر على أي شعار لتحميل الصورة المحلية من جهازك (5443_2.png, 5448_2.png, 5431_2.png, 5433_2.png).",
+        expertise_title: "مجالات الخبرة والكفاءات الأساسية",
+        career_title: "الخبرة المهنية ومهام الاستشارة",
+        projects_title: "الإنجازات والمشاريع الرئيسية",
+        contact_title: "التواصل"
+      }
+    };
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        const dict = i18n[lang];
+        document.documentElement.lang = lang;
+        document.body.dir = dict.dir;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+      });
+    });
+
+    document.getElementById('downloadCvBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('تم تسجيل رسالتك محلياً. يمكنك أيضاً مراسلة mehdi.benrejeb@hotmail.com مباشرة.');
+    });
+  </script>
+</body>
+</html>
